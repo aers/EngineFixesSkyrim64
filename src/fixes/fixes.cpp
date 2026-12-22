@@ -17,6 +17,7 @@
 #include "equip_shout_event_spam.h"
 #include "esl_cell_loading_bug.h"
 #include "facegen_morphdatahead_nullptr_crash.h"
+#include "free_camera_terrain_lod.h"
 #include "get_keyword_item_count.h"
 #include "gheap_leak_detection_crash.h"
 #include "global_time.h"
@@ -91,6 +92,9 @@ namespace Fixes
 
         if (Settings::Fixes::bFaceGenMorphDataHeadNullPtrCrash.GetValue())
             FaceGenMorphDataHeadNullPtrCrash::Install();
+
+        if (Settings::Fixes::bFreeCameraTerrainLOD.GetValue())
+            FreeCameraTerrainLOD::Install();
 
         if (Settings::Fixes::bGetKeywordItemCount.GetValue())
             GetKeywordItemCount::Install();
